@@ -1,0 +1,3 @@
+{"id": "item_001", "current_quantity": 75}
+{"id": "item_002", "current_quantity": 120}
+{"id": "item_003", "current_quantity": 25}

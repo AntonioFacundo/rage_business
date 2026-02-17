@@ -1,0 +1,12 @@
+[project]
+name = "test_verify"
+version = "0.1.0"
+description = "TestVerify - Built with Rage Business Framework"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
