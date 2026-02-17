@@ -1,6 +1,6 @@
 # Rage Business Core and Toolkit — Developer Documentation
 
-Presentation document for the **Rage Business Core** framework and its **Toolkit** for scaffolding. It covers architecture, components, and diagrams to explain technical value in hiring or evaluation contexts.
+Technical documentation for the **Rage Business Core** framework and its **Toolkit** for scaffolding. It covers architecture, components, and diagrams.
 
 ---
 
@@ -45,6 +45,7 @@ rage_business_core/
 In a typical application, the **Core** is the foundation; the app defines domain and use cases that depend only on ports. Infrastructure implements those ports.
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart TB
     subgraph Platform["Platform (Infrastructure)"]
         REST[RestAdapter]
@@ -99,6 +100,7 @@ flowchart TB
 All ports are **Protocol** (contracts with no implementation in the core):
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 mindmap
   root((Ports))
     Basic infra
@@ -141,6 +143,7 @@ The core also exposes **async_ports** (AsyncCachePort, AsyncQueuePort, AsyncHttp
 Base classes for clean-architecture and resilience patterns:
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart LR
     subgraph Bases
         UseCaseBase[UseCaseBase]
@@ -184,6 +187,7 @@ flowchart LR
 - **EventBridge**: subscribes the EventBus to specific event types and forwards each event to an **EventPublisherPort** (e.g. SQS, Kafka).
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 sequenceDiagram
     participant UC as Use Case
     participant Bus as EventBus
@@ -236,6 +240,7 @@ python rage_business_toolkit/rage.py [--root PATH] [--force] <command> [argument
 ### 3.3 Diagram: Toolkit Usage Flow
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart LR
     A[project:init name] --> B[Project with domain/, application/, infrastructure/, kernel/, tests/]
     B --> C[feature:new product]
@@ -248,6 +253,7 @@ flowchart LR
 ### 3.4 Main Commands
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart TB
     subgraph Scaffolding
         project_init["project:init [name]"]
@@ -330,6 +336,7 @@ flowchart TB
 ### 3.6 Diagram: Core ↔ Toolkit ↔ Project Relationship
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart TB
     subgraph Toolkit["rage_business_toolkit"]
         CLI[rage.py CLI]
@@ -364,6 +371,7 @@ The **Toolkit** generates code that **imports and uses** only the **Core** (port
 ## 4. Dependency Rules
 
 ```mermaid
+%%{init: {'theme': 'base'}}%%
 flowchart LR
     subgraph Domain
         E[Entities]
@@ -399,10 +407,8 @@ flowchart LR
 
 ---
 
-## 5. Summary for Interview or Proposal
+## 5. Summary
 
 - **Core**: business-logic framework with no external dependencies, functional types (Result, Option), ports for all infrastructure, EventBus, deterministic RNG, and base classes (use cases, commands, queries, middlewares, sagas). Enables deterministic tests and infrastructure swap without touching the domain.
 - **Toolkit**: CLI that generates projects with clean architecture and a **feature:new** command that generates an end-to-end feature (entity → use cases → adapters → tests) and keeps the project aligned with the Core.
-- **Diagrams**: this document uses Mermaid diagrams (layers, ports, event flow, Toolkit flow, dependencies) to explain the architecture visually in presentations or interviews.
-
-A **one-page summary** (overview + single diagram) can be created next for attaching to a CV or commercial proposal if needed.
+- **Diagrams**: this document uses Mermaid diagrams (layers, ports, event flow, Toolkit flow, dependencies) to explain the architecture visually.
